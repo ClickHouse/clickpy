@@ -9,7 +9,8 @@ export const clickhouse = createClient({
     username: process.env.CLICKHOUSE_USERNAME,
     password: process.env.CLICKHOUSE_PASSWORD,
     clickhouse_settings: {
-        make_distributed_plan: 1,
+        // Worker discovery timeouts (775) bypass the planner's local fallback.
+        make_distributed_plan: 0,
         distributed_plan_workers_num: 10,
         distributed_plan_default_reader_bucket_count: 10,
         distributed_plan_default_shuffle_join_bucket_count: 10,
